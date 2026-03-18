@@ -17,24 +17,27 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    // bug 1
+    // bug 1 do the dispose of password
     email.dispose();
+    pass.dispose();
     super.dispose();
   }
 
   void _login() {
 
     // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
-
+    
     if (_formkey.currentState!.validate()) {
 
-      //  BUG 3 
-      Navigator.push(
+      //  BUG 3 mack pushreplacement because it not right to go back to login screen
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+      // because is must be appear after login 
+      ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Logged in (demo)'))); 
+
     }
   }
 
@@ -67,6 +70,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
                     }
+                    // mack the validation of email becaus it must be contans (@)
+                    if (!value.contains('@gmail.com')){
+                      return 'Invalid Email please put @gmail.com';
+                    }
                     return null;
                   },
                   decoration: const InputDecoration(
@@ -84,7 +91,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (value) {
                     // BUG 5 
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'invalid password';//this is password not email
+                    }
+                    //massege error for user to make sure the password not leesthan 6 number
+                    if (value.length<6){
+                      return 'Invalid password atleast 6 numbers';
                     }
                     return null;
                   },

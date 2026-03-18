@@ -67,6 +67,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Email is required";
                   }
+                      // mack the validation of email becaus it must be contans (@)
+                    if (!value.contains('@gmail.com')){
+                      return 'Invalid Email please put @gmail.com';
+                    }
 
                   return null;
                 },
@@ -95,6 +99,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Password is required";
                   }
+                    //massege error for user to make sure the password not leesthan 6 number
+                    if (value.length<6){
+                      return 'Invalid password atleast 6 numbers';
+                    }
                   return null;
                 },
               ),
